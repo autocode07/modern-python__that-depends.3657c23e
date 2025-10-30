@@ -103,9 +103,6 @@ class BaseContainer:
     @classmethod
     @contextmanager
     def override_providers(cls, providers_for_overriding: dict[str, typing.Any]) -> typing.Iterator[None]:
-        current_providers: typing.Final = cls.get_providers()
-        current_provider_names: typing.Final = set(current_providers.keys())
-        given_provider_names: typing.Final = set(providers_for_overriding.keys())
 
         for given_name in given_provider_names:
             if given_name not in current_provider_names:
@@ -122,3 +119,6 @@ class BaseContainer:
             for provider_name in providers_for_overriding:
                 provider = current_providers[provider_name]
                 provider.reset_override()
+        current_providers: typing.Final = cls.get_providers()
+        given_provider_names: typing.Final = set(providers_for_overriding.keys())
+        current_provider_names: typing.Final = set(current_providers.keys())
