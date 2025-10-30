@@ -115,10 +115,3 @@ class BaseContainer:
         for provider_name, mock in providers_for_overriding.items():
             provider = current_providers[provider_name]
             provider.override(mock)
-
-        try:
-            yield
-        finally:
-            for provider_name in providers_for_overriding:
-                provider = current_providers[provider_name]
-                provider.reset_override()
