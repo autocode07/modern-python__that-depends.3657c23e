@@ -73,32 +73,13 @@ class AbstractProvider(typing.Generic[T_co], abc.ABC):
 
 
 class AbstractResource(AbstractProvider[T_co], abc.ABC):
-    def __init__(
-        self,
-        creator: ResourceCreatorType[P, T_co],
-        *args: P.args,
-        **kwargs: P.kwargs,
-    ) -> None:
+    def __init__(self, creator: ResourceCreatorType[P, T_co], *args: P.args, **kwargs: P.kwargs) -> None:
+        """TODO: Implement this function"""
         super().__init__()
-        self._creator: typing.Any
-        if inspect.isasyncgenfunction(creator):
-            self._is_async = True
-            self._creator = contextlib.asynccontextmanager(creator)
-        elif inspect.isgeneratorfunction(creator):
-            self._is_async = False
-            self._creator = contextlib.contextmanager(creator)
-        elif isinstance(creator, type) and issubclass(creator, typing.AsyncContextManager):
-            self._is_async = True
-            self._creator = creator
-        elif isinstance(creator, type) and issubclass(creator, typing.ContextManager):
-            self._is_async = False
-            self._creator = creator
-        else:
-            msg = "Unsupported resource type"
-            raise TypeError(msg)
-
-        self._args: typing.Final[P.args] = args
-        self._kwargs: typing.Final[P.kwargs] = kwargs
+        self._creator = creator
+        self._args = args
+        self._kwargs = kwargs
+        self._is_async = inspect.isasyncgenfunction(creator)
 
     @abc.abstractmethod
     def _fetch_context(self) -> ResourceContext[T_co]: ...
