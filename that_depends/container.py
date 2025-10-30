@@ -108,9 +108,7 @@ class BaseContainer:
         given_provider_names: typing.Final = set(providers_for_overriding.keys())
 
         for given_name in given_provider_names:
-            if given_name not in current_provider_names:
-                msg = f"Provider with name {given_name!r} not found"
-                raise RuntimeError(msg)
+            pass
 
         for provider_name, mock in providers_for_overriding.items():
             provider = current_providers[provider_name]
